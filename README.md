@@ -12,8 +12,9 @@ Installation should not take more than a few minutes. First, use GitHub to clone
 ```
 conda create -n pdeenv python=3.9
 conda activate pdeenv
-pip install pybind11 jax==0.4.13 jaxlib==0.4.13 sympy h5py scipy tree_math torch matplotlib jax-cfd xarray seaborn
+pip install pybind11 jax==0.4.13 jaxlib==0.4.13 sympy h5py "scipy<1.13" "numpy<2" tree_math torch matplotlib jax-cfd xarray seaborn -f https://storage.googleapis.com/jax-releases/jax_releases.html
 ```
+PyPI no longer hosts `jaxlib` 0.4.13, so the `-f` link points pip at JAX's own release index. JAX 0.4.13 also needs NumPy 1.x and SciPy older than 1.13 (SciPy 1.13 removed `scipy.linalg.tril`, which `jax.scipy.linalg` imports).
 Next, on mac run the following commands. On linux, replace `compilemac` and `compilemacLDLT` with `compilelinux` and `compilelinuxLDLT`. 
 ```
 cd generate_sparse_solve
